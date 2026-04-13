@@ -1,50 +1,132 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: [未版本化] → 1.0.0
+Modified principles: 全部為新增（從樣板建立）
 
-## Core Principles
+Added sections:
+  - I. 最小可行產品優先
+  - II. 測試驅動開發（強制執行）
+  - III. 禁止過度設計
+  - IV. 高品質標準
+  - V. 繁體中文優先
+  - 開發工作流程
+  - 品質門檻
+  - 治理
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+Templates updated:
+  - .specify/templates/plan-template.md  ✅ 已對齊（Constitution Check 區段涵蓋原則）
+  - .specify/templates/spec-template.md  ✅ 已對齊（用戶故事獨立可測試，符合 MVP 原則）
+  - .specify/templates/tasks-template.md ✅ 已對齊（MVP First / 先寫測試的任務順序）
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Follow-up TODOs: 無
+-->
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+# Lucky Wheel 幸運輪盤 — 專案憲法
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## 核心原則
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### I. 最小可行產品優先
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+每個功能 MUST 以最小可行產品（MVP）形式交付：先實作優先順序最高的使用者故事，
+驗證可運作後，再逐步擴展。每個使用者故事 MUST 可被獨立開發、測試與展示，
+使其在不依賴後續故事的情況下，仍能為用戶提供具體價值。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**不可妥協的規則**：
+- 每次迭代 MUST 只包含使當前最高優先級用戶故事可運作的最少程式碼。
+- 未被任何現有用戶故事需要的功能 MUST NOT 被實作。
+- 每個里程碑 MUST 以可展示的可運作產品結束。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### II. 測試驅動開發（強制執行）
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+TDD 為強制執行的開發方法，不得例外。實作順序 MUST 嚴格遵循：
+**先撰寫測試 → 確認測試失敗（紅燈）→ 實作程式碼 → 通過測試（綠燈）→ 重構**。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**不可妥協的規則**：
+- 任何功能程式碼 MUST NOT 在對應測試撰寫且確認失敗之前被提交。
+- 測試 MUST 在實作完成後全數通過，不得有跳過或例外。
+- 重構 MUST 在所有測試通過的情況下進行，不得引入新的失敗。
+- 計畫中 MUST 標記：「先寫測試，確認失敗，再實作」。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### III. 禁止過度設計
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+遵循 YAGNI（You Aren't Gonna Need It）原則：MUST 實作滿足當前需求最簡單的解決方案，
+MUST NOT 為假設的未來需求預先設計抽象層、通用框架或配置選項。
+
+**不可妥協的規則**：
+- 任何超出當前用戶故事範圍的抽象化 MUST NOT 引入。
+- 設計決策 MUST 以現有具體需求為依據，而非預測性需求。
+- 若引入複雜性，MUST 在計畫的「複雜性追蹤」表格中提供明確理由。
+- 三行相似的程式碼優於一個過早的抽象化。
+
+### IV. 高品質標準
+
+品質 MUST 從第一行程式碼就被嵌入，而非事後補救。每個交付物 MUST
+滿足可讀性、可維護性與正確性的標準。
+
+**不可妥協的規則**：
+- 程式碼 MUST 在提交前通過 linting 與格式化檢查。
+- 每個公開介面 MUST 有明確的錯誤處理。
+- 技術債 MUST 即時記錄（以 TODO/FIXME 標記），並在後續迭代中優先解決。
+- 程式碼審查 MUST 驗證原則合規性，特別是 TDD 與禁止過度設計。
+- 驗收條件 MUST 在開始實作前被明確定義且可量測。
+
+### V. 繁體中文優先
+
+所有專案產出物 MUST 使用繁體中文撰寫，包含但不限於：
+規格文件、計畫文件、任務清單、程式碼注釋、提交訊息、Pull Request 描述。
+
+**不可妥協的規則**：
+- 文件、注釋與溝通 MUST 使用繁體中文（台灣正體）。
+- 程式碼識別符（變數名、函式名、類別名）可使用英文，以維持技術可讀性。
+- 錯誤訊息與日誌 MUST 使用繁體中文（若為面向使用者的訊息）。
+- 本憲法本身及所有衍生文件 MUST 以繁體中文維護。
+
+## 開發工作流程
+
+每個功能開發 MUST 遵循以下順序，不得跳過任何步驟：
+
+1. **規格（/speckit.specify）**：定義用戶故事與驗收條件，P1 優先，每個故事獨立可測試。
+2. **計畫（/speckit.plan）**：研究技術背景，設計最簡架構，通過憲法檢查。
+3. **任務（/speckit.tasks）**：拆解成可執行任務，測試任務 MUST 排在實作任務之前。
+4. **實作（/speckit.implement）**：逐任務執行，嚴守 TDD 紅綠重構循環。
+5. **驗證（/speckit.checklist）**：在每個用戶故事里程碑後執行獨立驗證。
+
+## 品質門檻
+
+以下門檻 MUST 在每次提交前通過：
+
+| 門檻 | 標準 |
+|------|------|
+| 測試覆蓋率 | 所有新增公開介面 MUST 有對應測試 |
+| TDD 合規 | 測試 MUST 在實作前撰寫並確認失敗 |
+| 無過度設計 | 無未使用的抽象層或配置選項 |
+| 語言一致性 | 所有文件與注釋使用繁體中文 |
+| MVP 邊界 | 未交付功能不得出現在程式碼中 |
+
+**Constitution Check（計畫文件必填）**：
+
+每個計畫 MUST 驗證：
+- [ ] 實作範圍限於當前用戶故事（MVP 原則）
+- [ ] 測試任務排在對應實作任務之前（TDD 原則）
+- [ ] 無假設未來需求的設計（禁止過度設計）
+- [ ] 技術選型為最簡可行方案（禁止過度設計）
+- [ ] 複雜性已在追蹤表格中說明（若適用）
+
+## 治理
+
+本憲法凌駕於所有其他開發慣例之上。修訂 MUST 包含：
+變更理由、影響評估與相關文件的同步更新。
+
+**修訂程序**：
+1. 提出修訂動機（具體問題或需求，非假設性）。
+2. 評估對現有原則的衝擊。
+3. 更新憲法並同步更新計畫、規格與任務樣板。
+4. 以語意化版本號標記版本：
+   - **MAJOR**：移除或重新定義既有原則（破壞性變更）。
+   - **MINOR**：新增原則或實質擴充內容。
+   - **PATCH**：澄清文字、修正錯字、非語意調整。
+
+**所有 PR 與程式碼審查 MUST 驗證本憲法的合規性。**
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-13 | **Last Amended**: 2026-04-13
